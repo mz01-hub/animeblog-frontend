@@ -1,0 +1,297 @@
+/* VARIABLES DE TEMA NEÓN */
+:host {
+  --bg-dark: #0a0a0f;
+  --bg-panel: #11111a;
+  --neon-violet: #b026ff;
+  --neon-blue: #00f0ff;
+  --text-light: #e0e0e0;
+  --border-glow: 0 0 10px rgba(176, 38, 255, 0.5), inset 0 0 5px rgba(176, 38, 255, 0.2);
+}
+
+/* LAYOUT PRINCIPAL */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* --- BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+  width: 250px;
+  background-color: var(--bg-panel);
+  border-right: 2px solid var(--neon-violet);
+  box-shadow: 2px 0 15px rgba(176, 38, 255, 0.3);
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar.collapsed .sidebar-title,
+.sidebar.collapsed .character-list a {
+  display: none; /* Oculta el texto al colapsar */
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background-color: transparent;
+  border-bottom: 1px solid var(--neon-blue);
+}
+
+.toggle-btn {
+  background: transparent;
+  color: var(--neon-blue);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-right: 15px;
+  text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.sidebar-title {
+  font-weight: bold;
+  color: var(--neon-violet);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.character-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.character-list li a {
+  display: block;
+  padding: 15px;
+  color: var(--text-light);
+  text-decoration: none;
+  border-bottom: 1px solid #222;
+  transition: all 0.2s ease;
+}
+
+.character-list li:hover a, .character-list li.active a {
+  background-color: rgba(176, 38, 255, 0.1);
+  color: var(--neon-blue);
+  border-left: 4px solid var(--neon-blue);
+  box-shadow: inset 5px 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  background: radial-gradient(circle at top right, rgba(0, 240, 255, 0.05), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(176, 38, 255, 0.05), transparent 40%);
+}
+
+.character-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* LADO IZQUIERDO (Información) */
+.info-section {
+  flex: 2;
+  min-width: 300px;
+}
+
+.character-name {
+  margin: 0 0 10px 0;
+  font-size: 3.5rem;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+}
+
+.anime-title {
+  margin: 0 0 20px 0;
+  font-size: 1.5rem;
+  color: var(--neon-violet);
+  text-shadow: 0 0 8px var(--neon-violet);
+}
+
+.description-box {
+  background-color: var(--bg-panel);
+  color: var(--text-light);
+  padding: 20px;
+  border-left: 3px solid var(--neon-violet);
+  border-radius: 20px;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.description-box p {
+  white-space: pre-line;
+}
+
+/* Repositorio */
+.repo-title {
+  color: var(--text-light);
+  border-bottom: 1px solid var(--neon-violet);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 15px;
+}
+
+.repo-item {
+  height: 100px;
+  background-color: #1a1a24;
+  border: 1px solid var(--neon-blue);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--neon-blue);
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.repo-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* LADO DERECHO (Imagen y Audio) */
+.media-section {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.image-wrapper {
+  padding: 10px;
+  border: 2px solid var(--neon-blue);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.2);
+  background: #000;
+}
+
+.character-img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+.audio-wrapper {
+  width: 100%;
+  background-color: var(--bg-panel);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--neon-blue);
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.2);
+  text-align: center;
+}
+
+.audio-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--neon-blue);
+  font-weight: bold;
+}
+
+.custom-audio {
+  width: 100%;
+  outline: none;
+}
+/* Filtro para invertir colores del reproductor de audio en modo oscuro */
+.custom-audio::-webkit-media-controls-panel {
+  background-color: var(--neon-blue);
+}
+
+/* --- RESPONSIVE MÓVIL --- */
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100% !important;
+    border-right: none;
+    border-bottom: 2px solid var(--neon-violet);
+    height: auto;
+  }
+  
+  .sidebar.collapsed {
+    height: 60px; /* Recogido ocupa mínimo espacio vertical */
+    overflow: hidden;
+  }
+  
+  .main-content {
+    padding: 15px;
+  }
+
+  .character-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Usamos "display: contents" para desensamblar el div padre visualmente y ordenar 
+     los hijos sin importar a qué columna pertenecían originamente en el desktop */
+  .info-section {
+    display: contents; 
+  }
+  
+  .actions-row {
+    order: 0;
+    justify-content: center;
+  }
+  
+  .character-name {
+    order: 1;
+    font-size: 2.2rem;
+    text-align: center;
+  }
+  
+  .anime-title {
+    order: 2;
+    text-align: center;
+  }
+  
+  /* Movido de ultimo a tercero para que se vea debajo del titulo */
+  .media-section {
+    order: 3;
+    margin-bottom: 25px; 
+    margin-top: 10px;
+  }
+  
+  .description-box {
+    order: 4;
+  }
+  
+  .repo-section {
+    order: 5;
+  }
+
+  form {
+    order: 6;
+  }
+}

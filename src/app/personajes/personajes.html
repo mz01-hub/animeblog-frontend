@@ -1,0 +1,155 @@
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar" [class.collapsed]="isSidebarCollapsed()">
+    <div class="sidebar-header">
+      <button class="toggle-btn" (click)="toggleSidebar()">
+        ☰
+      </button>
+      @if(!isSidebarCollapsed()) {
+        <span class="sidebar-title">Personajes</span>
+      }
+    </div>
+    
+    <!-- Botón para Nuevo Personaje -->
+    <div class="new_ch" style="padding: 15px; border-bottom: 1px solid var(--neon-blue); text-align: center;">
+      <button (click)="nuevoPersonaje()" style="width: 100%; padding: 10px; background: transparent; color: var(--neon-blue); border: 2px solid var(--neon-blue); cursor: pointer; text-transform: uppercase; font-weight: bold; text-shadow: 0 0 5px var(--neon-blue); box-shadow: inset 0 0 10px rgba(0,240,255,0.2);">
+        + @if(!isSidebarCollapsed()) { NUEVO }
+      </button>
+    </div>
+
+    <!-- Barra de Búsqueda -->
+    @if(!isSidebarCollapsed()) {
+      <div style="padding: 10px 15px; border-bottom: 1px solid #333;">
+        <input 
+          type="text" 
+          placeholder="Buscar personaje..." 
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+          style="width: 80%; padding: 8px; background: #000; border: 1px solid var(--neon-violet); color: white; border-radius: 4px;"
+        />
+      </div>
+    }
+
+<ul class="character-list">
+  @if (cargando()) {
+    <li><div style="padding: 15px;">Cargando...</div></li>
+  } @else {
+    @for (personaje of personajesFiltrados(); track personaje.id) {
+      <li [class.active]="personajeSeleccionado()?.id === personaje.id && !isEditing()">
+        <a href="javascript:void(0)" (click)="seleccionarPersonaje(personaje)">
+          {{ personaje.nombre_personaje }}
+        </a>
+      </li>
+    }
+  }
+
+  @if(errorCarga()) {
+    <li>
+      <div style="padding: 15px; color: #ff7b7b; font-size: 0.9rem; line-height: 1.4;">
+        {{ errorCarga() }}
+      </div>
+    </li>
+  }
+</ul>
+  </aside>
+
+  <main class="main-content">
+
+    @if (cargando()) {
+    <div style="display: flex; justify-content: center; align-items: center; height: 100%; opacity: 0.7;">
+      <h2 style="color: var(--text-light); text-shadow: 0 0 10px var(--neon-blue);">CARGANDO PERSONAJES...</h2>
+    </div>
+  }
+    @else if(personajeSeleccionado()) {
+      @let personajeAct = personajeSeleccionado()!;
+      <div class="character-container">
+        
+        <div class="info-section">
+          
+          <!-- MODO VISTA -->
+          @if(!isEditing()) {
+            <div class="actions-row" style="display: flex; gap: 15px; margin-bottom: 20px;">
+              <button (click)="editarActual()" style="padding: 8px 20px; background: var(--bg-panel); color: var(--neon-violet); border: 1px solid var(--neon-violet); cursor: pointer; text-transform: uppercase;">Editar</button>
+              <button (click)="eliminarPersonaje(personajeAct.id)" style="padding: 8px 20px; background: var(--bg-panel); color: #ff4757; border: 1px solid #ff4757; cursor: pointer; text-transform: uppercase;">Eliminar</button>
+            </div>
+
+            <h1 class="character-name">{{ personajeAct.nombre_personaje }}</h1>
+            <h3 class="anime-title">{{ personajeAct.nombre_anime }}</h3>
+            
+            <div class="description-box">
+              <p>{{ personajeAct.descripcion }}</p>
+            </div>
+
+            <div class="repo-section">
+              <h4 class="repo-title">Repositorio (Gifs)</h4>
+              <div class="repo-grid">
+                @if(personajeAct.gif) {
+                  <div class="repo-item" [style.background-image]="'url(' + personajeAct.gif + ')'"></div>
+                } @else {
+                  <div class="repo-item repo-gif-placeholder" style="font-size: 0.8rem; text-align: center;">GIF No Disp.</div>
+                }
+              </div>
+            </div>
+          }
+          <!-- MODO CREACIÓN / EDICIÓN -->
+          @else {
+            <h1 class="character-name" style="font-size: 2.5rem;">{{ personajeAct.id ? 'MODIFICAR' : 'CREAR' }} PERSONAJE</h1>
+            <form (ngSubmit)="guardarPersonaje()" style="display: flex; flex-direction: column; gap: 15px; background: var(--bg-panel); padding: 20px; border-left: 3px solid var(--neon-blue); color: var(--text-light);">
+              
+              <label>Nombre:</label>
+              <input type="text" name="nombre_personaje" [(ngModel)]="personajeAct.nombre_personaje" required style="padding: 10px; background: #000; border: 1px solid var(--neon-blue); color: white;" />
+              
+              <label>Anime:</label>
+              <input type="text" name="nombre_anime" [(ngModel)]="personajeAct.nombre_anime" required style="padding: 10px; background: #000; border: 1px solid var(--neon-violet); color: white;" />
+              
+              <label>URL de Imagen:</label>
+              <input type="text" name="imagen" [(ngModel)]="personajeAct.imagen" required style="padding: 10px; background: #000; border: 1px solid #555; color: white;" />
+              
+              <label>URL de GIF (Opcional):</label>
+              <input type="text" name="gif" [(ngModel)]="personajeAct.gif" style="padding: 10px; background: #000; border: 1px solid #555; color: white;" />
+              
+              <label>URL de Audio (Opcional):</label>
+              <input type="text" name="audio" [(ngModel)]="personajeAct.audio" style="padding: 10px; background: #000; border: 1px solid #555; color: white;" />
+              
+              <label>Descripción:</label>
+              <textarea name="descripcion" [(ngModel)]="personajeAct.descripcion" rows="6" style="padding: 10px; background: #000; border: 1px solid #555; color: white;"></textarea>
+              
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button type="submit" style="padding: 10px 20px; background: var(--neon-blue); color: #000; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase;">Guardar</button>
+                <button type="button" (click)="cancelarEdicion()" style="padding: 10px 20px; background: transparent; color: white; border: 1px solid white; cursor: pointer; text-transform: uppercase;">Cancelar</button>
+              </div>
+            </form>
+          }
+        </div>
+
+        <div class="media-section">
+          @if(personajeAct.imagen) {
+            <div class="image-wrapper">
+              <img [src]="personajeAct.imagen" alt="Imagen de {{ personajeAct.nombre_personaje }}" class="character-img" onerror="this.src='https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png'">
+            </div>
+          }
+          
+          @if(personajeAct.audio) {
+            <div class="audio-wrapper">
+              <label class="audio-label" style="color: var(--neon-blue); margin-bottom: 10px; display: block;">Voz del personaje:</label>
+              <audio controls class="custom-audio" [src]="personajeAct.audio" style="width: 100%; border-radius: 10px;">
+                Tu navegador no soporta el elemento de audio.
+              </audio>
+            </div>
+          }
+        </div>
+      </div>
+    } @else if (personajes().length === 0) {
+      <div style="display: flex; justify-content: center; align-items: center; height: 100%; opacity: 0.5;">
+        <h2 style="color: var(--text-light); text-shadow: 0 0 10px var(--neon-blue);">SIN PERSONAJES. HAZ CLIC EN "+ NUEVO".</h2>
+      </div>
+    } @else if (personajesFiltrados().length === 0) {
+      <div style="display: flex; justify-content: center; align-items: center; height: 100%; opacity: 0.5;">
+        <h2 style="color: var(--text-light); text-shadow: 0 0 10px var(--neon-violet);">NO SE ENCONTRARON RESULTADOS.</h2>
+      </div>
+    } @else {
+      <div style="display: flex; justify-content: center; align-items: center; height: 100%; opacity: 0.7;">
+        <h2 style="color: var(--text-light); text-shadow: 0 0 10px var(--neon-blue);">CARGANDO PERSONAJE...</h2>
+      </div>
+    }
+  </main>
+</div>

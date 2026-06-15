@@ -1,0 +1,101 @@
+:host {
+  --bg-dark: #0a0a0f;
+  --bg-panel: #11111a;
+  --neon-violet: #b026ff;
+  --neon-blue: #00f0ff;
+  --text-light: #e0e0e0;
+}
+
+.container {
+    width: 100%;
+}
+
+.item {
+    padding: 10px 20px;
+    background-color: var(--bg-panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--text-light);
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--neon-blue);
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+}
+
+.container img {
+    width: 20px;
+    filter: drop-shadow(0 0 5px var(--neon-violet));
+}
+
+.container .logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--neon-violet);
+    box-shadow: 0 0 10px rgba(176, 38, 255, 0.4);
+    margin-left: 15px;
+}
+
+.inicio-link {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    text-shadow: 0 0 5px var(--neon-blue);
+    transition: text-shadow 0.2s;
+    border-radius: 2px solid var(--neon-blue);
+    padding: 5px 10px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--neon-blue), 0 0 15px var(--neon-blue);
+}
+
+.title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+small {
+    color: var(--neon-violet);
+    font-size: 0.85rem;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(176, 38, 255, 0.6);
+}
+
+/* RESPONSIVE MÓVIL */
+@media (max-width: 768px) {
+  .item {
+    padding: 10px;
+    gap: 8px;
+    justify-content: space-evenly;
+  }
+  h1 { 
+    font-size: 1.3rem; 
+  }
+  small { 
+    font-size: 0.7rem; 
+  }
+  .container img:not(.logo) { 
+    width: 12px; 
+    margin: 0 2px;
+  }
+  .container .logo { 
+    width: 60px; 
+    height: 60px; 
+    margin-left: 0; 
+  }
+}

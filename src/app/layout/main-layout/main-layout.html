@@ -1,0 +1,33 @@
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar" [class.collapsed]="isSidebarCollapsed()">
+    <div class="sidebar-header">
+      <button class="toggle-btn" (click)="toggleSidebar()" aria-label="Toggle Sidebar">
+        ☰
+      </button>
+      @if(!isSidebarCollapsed()) {
+        <span class="sidebar-title">INICIO</span>
+      }
+    </div>
+
+    <ul class="components-list">
+      <li>
+        <a href="/personajes">
+          Personajes
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="blog-container">
+      <h1 class="welcome-title">Bienvenido a AnimeBlog</h1>
+      <p class="welcome-text">Explora el fascinante mundo del anime y descubre más sobre tus personajes favoritos.</p>
+      
+      <div class="quick-links">
+        <a href="/personajes" class="neon-button">
+          🔥 Ver Personajes
+        </a>
+      </div>
+    </div>
+  </main>
+</div>
